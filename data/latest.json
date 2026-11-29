@@ -29,25 +29,25 @@
   },
   "carmilla": {
    "author": "J Sheridan le Fanu",
-   "finished": false,
-   "finished_on": null,
-   "id": "epub_15797068167646535106",
-   "pages": 73,
-   "seconds": 2205,
-   "seconds_left": 5069,
-   "sessions": 5,
+   "finished": true,
+   "finished_on": "2026-11-28",
+   "id": "epub_294493685165309596",
+   "pages": 263,
+   "seconds": 7622,
+   "seconds_left": 0,
+   "sessions": 18,
    "started": "2026-11-25",
    "time_of_day": {
-    "Afternoon": 154,
-    "Evening": 0,
+    "Afternoon": 1306,
+    "Evening": 265,
     "Morning": 82,
-    "Night": 1866
+    "Night": 5866
    },
    "title": "Carmilla",
    "weekday": {
-    "Fri": 0,
+    "Fri": 388,
     "Mon": 0,
-    "Sat": 0,
+    "Sat": 5029,
     "Sun": 0,
     "Thu": 154,
     "Tue": 0,
@@ -194,6 +194,33 @@
     "Wed": 0
    }
   },
+  "rock paper scissors": {
+   "author": "Alice Feeney",
+   "finished": false,
+   "finished_on": null,
+   "id": "epub_9670466199958325211",
+   "pages": 3,
+   "seconds": 19,
+   "seconds_left": 0,
+   "sessions": 0,
+   "started": null,
+   "time_of_day": {
+    "Afternoon": 0,
+    "Evening": 0,
+    "Morning": 0,
+    "Night": 19
+   },
+   "title": "Rock Paper Scissors",
+   "weekday": {
+    "Fri": 0,
+    "Mon": 0,
+    "Sat": 0,
+    "Sun": 19,
+    "Thu": 0,
+    "Tue": 0,
+    "Wed": 0
+   }
+  },
   "she gets the girl": {
    "author": "Rachael Lippincott",
    "finished": true,
@@ -302,6 +329,33 @@
     "Wed": 2737
    }
   },
+  "the lamb": {
+   "author": "Lucy Rose",
+   "finished": false,
+   "finished_on": null,
+   "id": "epub_18378583623267207253",
+   "pages": 2,
+   "seconds": 48,
+   "seconds_left": 0,
+   "sessions": 0,
+   "started": null,
+   "time_of_day": {
+    "Afternoon": 0,
+    "Evening": 0,
+    "Morning": 0,
+    "Night": 48
+   },
+   "title": "The Lamb",
+   "weekday": {
+    "Fri": 0,
+    "Mon": 0,
+    "Sat": 0,
+    "Sun": 48,
+    "Thu": 0,
+    "Tue": 0,
+    "Wed": 0
+   }
+  },
   "the ocean at the end of the lane": {
    "author": "Neil Gaiman",
    "finished": true,
@@ -385,10 +439,10 @@
   }
  },
  "global_stats": {
-  "finished": 6,
-  "last_day": "2026-11-26",
+  "finished": 7,
+  "last_day": "2026-11-29",
   "longest_streak": 27,
-  "pages": 3439,
+  "pages": 3634,
   "read_days": [
    "2026-09-14",
    "2026-09-15",
@@ -436,25 +490,28 @@
    "2026-11-23",
    "2026-11-24",
    "2026-11-25",
-   "2026-11-26"
+   "2026-11-26",
+   "2026-11-27",
+   "2026-11-28",
+   "2026-11-29"
   ],
-  "seconds": 118651,
-  "sessions": 167,
+  "seconds": 124135,
+  "sessions": 180,
   "time_of_day": {
-   "Afternoon": 18377,
-   "Evening": 15977,
+   "Afternoon": 19529,
+   "Evening": 16242,
    "Morning": 8070,
-   "Night": 34804
+   "Night": 38871
   },
   "weekday": {
-   "Fri": 11782,
+   "Fri": 12170,
    "Mon": 19400,
-   "Sat": 10158,
-   "Sun": 6689,
+   "Sat": 15187,
+   "Sun": 6756,
    "Thu": 17490,
    "Tue": 9756,
    "Wed": 20887
   }
  },
- "taken_at": "2026-11-26T15:55:00-07:00"
+ "taken_at": "2026-11-29T00:19:00-07:00"
 }
