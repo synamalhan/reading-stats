@@ -88,26 +88,26 @@
     "seconds": 3182,
     "sessions": 6
    },
-   "finished": false,
-   "finished_on": null,
-   "id": "epub_13379221376084493204",
-   "pages": 2,
-   "seconds": 3204,
+   "finished": true,
+   "finished_on": "2026-11-29",
+   "id": "epub_1633766836090884033",
+   "pages": 277,
+   "seconds": 11135,
    "seconds_left": 0,
-   "sessions": 6,
+   "sessions": 15,
    "started": "2026-10-24",
    "time_of_day": {
-    "Afternoon": 22,
-    "Evening": 0,
+    "Afternoon": 1598,
+    "Evening": 3485,
     "Morning": 0,
-    "Night": 0
+    "Night": 2870
    },
    "title": "Circe",
    "weekday": {
     "Fri": 0,
     "Mon": 22,
     "Sat": 0,
-    "Sun": 0,
+    "Sun": 7931,
     "Thu": 0,
     "Tue": 0,
     "Wed": 0
@@ -172,13 +172,13 @@
    "finished": false,
    "finished_on": null,
    "id": "epub_13959051737573765560",
-   "pages": 154,
-   "seconds": 8264,
-   "seconds_left": 13124,
-   "sessions": 15,
+   "pages": 269,
+   "seconds": 9726,
+   "seconds_left": 6836,
+   "sessions": 17,
    "started": "2026-11-12",
    "time_of_day": {
-    "Afternoon": 0,
+    "Afternoon": 1462,
     "Evening": 1056,
     "Morning": 0,
     "Night": 2215
@@ -188,7 +188,7 @@
     "Fri": 1477,
     "Mon": 2362,
     "Sat": 1213,
-    "Sun": 0,
+    "Sun": 1462,
     "Thu": 2769,
     "Tue": 443,
     "Wed": 0
@@ -252,7 +252,7 @@
    "author": "Michael Thomas Ford",
    "finished": true,
    "finished_on": "2026-10-30",
-   "id": "epub_17616998387894534068",
+   "id": "epub_12378881656403577581",
    "pages": 516,
    "seconds": 12051,
    "seconds_left": 0,
@@ -360,7 +360,7 @@
    "author": "Neil Gaiman",
    "finished": true,
    "finished_on": "2026-10-24",
-   "id": "epub_8566123653656101490",
+   "id": "epub_4864108681903139729",
    "pages": 464,
    "seconds": 11465,
    "seconds_left": 0,
@@ -439,10 +439,10 @@
   }
  },
  "global_stats": {
-  "finished": 7,
+  "finished": 8,
   "last_day": "2026-11-29",
   "longest_streak": 27,
-  "pages": 3634,
+  "pages": 4024,
   "read_days": [
    "2026-09-14",
    "2026-09-15",
@@ -495,23 +495,23 @@
    "2026-11-28",
    "2026-11-29"
   ],
-  "seconds": 124135,
-  "sessions": 180,
+  "seconds": 133528,
+  "sessions": 191,
   "time_of_day": {
-   "Afternoon": 19529,
-   "Evening": 16242,
+   "Afternoon": 22567,
+   "Evening": 19727,
    "Morning": 8070,
-   "Night": 38871
+   "Night": 41741
   },
   "weekday": {
    "Fri": 12170,
    "Mon": 19400,
    "Sat": 15187,
-   "Sun": 6756,
+   "Sun": 16149,
    "Thu": 17490,
    "Tue": 9756,
    "Wed": 20887
   }
  },
- "taken_at": "2026-11-29T22:55:00-07:00"
+ "taken_at": "2026-11-29T23:22:00-07:00"
 }
