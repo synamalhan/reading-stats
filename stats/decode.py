@@ -3,9 +3,12 @@
 global_stats.bin  v3, 159 bytes   overall totals, weekday/time-of-day split, 730-day read bitmap, longest streak
 daily_minutes.bin 'BODM' v1       per-day reading time for the last 371 days, in 10-second units
 stats_v5.bin      v5, 73 bytes    one book's totals (in .crosspoint/epub_<fnv1a64(path)>/)
+global_stats_<reader>.bin + .bak  v4 (2.0.0-bookorbit.1+): v3 plus a 16-byte counter id, in two save slots
+stats_v7_<reader>.bin + .bak      v7: v5's first 73 bytes plus pace fields, in two save slots
+A save slot is the payload, u32 sequence, u32 CRC-32 of payload+sequence; the higher valid sequence is newest.
 book.bin          'CXB' v10       one book's metadata; only title and author are read here
 """
-import struct
+import struct, zlib
 from datetime import date, timedelta
 
 EPOCH = date(2000, 1, 1)  # Bookorbit counts days from here
@@ -25,9 +28,20 @@ def _day(n):
     return (EPOCH + timedelta(days=n)).isoformat()
 
 
+def newest_slot(blobs, size):
+    """Payload of the newest valid save slot among the file and its .bak (None if neither is valid)."""
+    best = None
+    for b in blobs:
+        if b and len(b) == size + 8:
+            seq, crc = struct.unpack_from("<II", b, size)
+            if zlib.crc32(b[:size + 4]) == crc and (best is None or seq > best[0]):
+                best = (seq, b[:size])
+    return best and best[1]
+
+
 def global_stats(b):
-    if len(b) != 159 or b[0] != 3:
-        raise ValueError("not a v3 global_stats.bin")
+    if not (len(b) == 159 and b[0] == 3 or len(b) == 175 and b[0] == 4):
+        raise ValueError("not a v3/v4 global_stats.bin")
     sessions, seconds, pages, finished = struct.unpack_from("<4I", b, 1)
     tod = struct.unpack_from("<4I", b, 17)
     dow = struct.unpack_from("<7I", b, 33)
@@ -55,8 +69,8 @@ def daily_minutes(b):
 
 
 def book_stats(b):
-    if len(b) != 73 or b[0] != 5:
-        raise ValueError("not a v5 stats_v5.bin")
+    if not (len(b) == 73 and b[0] == 5 or len(b) == 91 and b[0] == 7):
+        raise ValueError("not a v5/v7 book stats file")
     sessions, seconds, pages, done = struct.unpack_from("<HIIB", b, 1)
 
     def ymd(off):

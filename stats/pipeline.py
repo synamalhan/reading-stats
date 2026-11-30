@@ -50,9 +50,9 @@ def taken_at(zip_path):
 
 
 def read_zip(zip_path):
-    """-> (global dict or None, {day: seconds}, {book id: (stats bytes, book.bin bytes or None)})"""
-    g = daily = None
-    stats, meta = {}, {}
+    """-> (global dict or None, {day: seconds}, {book id: (stats dict, book.bin bytes or None)})"""
+    g3 = daily = None
+    g4, v5, v7, meta = [], {}, {}, {}
     with zipfile.ZipFile(zip_path) as z:
         for name in z.namelist():
             base = os.path.basename(name)
@@ -60,22 +60,43 @@ def read_zip(zip_path):
                 continue
             data = z.read(name)
             folder = os.path.basename(os.path.dirname(name))
-            m = re.fullmatch(r"(epub_\d+)\.(stats|book)(\.bin)?", base)  # iOS may append .bin
-            bid, kind = (m[1], m[2]) if m else (folder, {"stats_v5.bin": "stats", "book.bin": "book"}.get(base))
-            try:
-                if re.fullmatch(r"global_stats(\.bin)+", base):
-                    g = decode.global_stats(data)
-                elif re.fullmatch(r"daily_minutes(\.bin)+", base):
-                    daily = decode.daily_minutes(data)
-                elif kind == "stats" and bid.startswith("epub_"):
-                    stats[bid] = decode.book_stats(data)
-                elif kind == "book" and bid.startswith("epub_"):
-                    meta[bid] = decode.book_meta(data)
-            except ValueError:
-                pass  # a 404 page or an older cache format; the name list covers missing titles
+            # Shortcut names (iOS may append .bin): epub_<id>.stats / .v7 / .v7bak / .book, global_v4.bin / .bak
+            m = re.fullmatch(r"(epub_\d+)\.(stats|v7|v7bak|book)(\.bin)?", base)
+            if m:
+                bid, kind = m[1], m[2]
+            else:  # a copy of the card's .crosspoint folder
+                bid = folder
+                kind = ("stats" if base == "stats_v5.bin" else "book" if base == "book.bin"
+                        else "v7" if re.fullmatch(r"stats_v7(_[\w-]+)?\.bin(\.bak)?", base) else None)
+            if re.fullmatch(r"global_stats(\.bin)+", base):
+                g3 = data
+            elif re.fullmatch(r"global_v4\.(bin|bak)(\.bin)?|global_stats_[\w-]+\.bin(\.bak)?", base):
+                g4.append(data)
+            elif re.fullmatch(r"daily_minutes(\.bin)+", base):
+                daily = decode.daily_minutes(data)
+            elif bid.startswith("epub_") and kind == "stats":
+                v5[bid] = data
+            elif bid.startswith("epub_") and kind in ("v7", "v7bak"):
+                v7.setdefault(bid, []).append(data)
+            elif bid.startswith("epub_") and kind == "book":
+                meta[bid] = data
     if daily is None:
         raise SystemExit(f"{zip_path}: missing daily_minutes.bin")
-    return g, daily, {bid: (s, meta.get(bid)) for bid, s in stats.items()}
+
+    def parse(f, b):
+        try:
+            return b and f(b)
+        except ValueError:
+            return None  # a 404 page ("Item not found") or an older cache format
+
+    g = parse(decode.global_stats, decode.newest_slot(g4, 175)) or parse(decode.global_stats, g3)
+    books = {}
+    for bid in set(v5) | set(v7):
+        # v7 is written from the first save after the update and carries v5's totals forward
+        s = parse(decode.book_stats, decode.newest_slot(v7.get(bid, []), 91)) or parse(decode.book_stats, v5.get(bid))
+        if s:
+            books[bid] = (s, parse(decode.book_meta, meta.get(bid)))
+    return g, daily, books
 
 
 def ingest(zip_paths):

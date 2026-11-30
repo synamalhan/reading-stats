@@ -52,12 +52,20 @@ Shortcuts app → **+** → name it **Sync Reader**. Add these actions in order
       2. **Set Name** of *Contents of URL* to `Folder` + `.stats` → **Add to Variable** `Files`.
       3. **Get Contents of URL**: `Reader` + `/download?path=/.crosspoint/` + `Folder` + `/book.bin`
       4. **Set Name** of *Contents of URL* to `Folder` + `.book` → **Add to Variable** `Files`.
+      5. **Get Contents of URL**: `Reader` + `/download?path=/.crosspoint/` + `Folder` + `/stats_v7_<reader>.bin`
+         → **Set Name** `Folder` + `.v7` → **Add to Variable** `Files`.
+      6. Same again with `/stats_v7_<reader>.bin.bak` → **Set Name** `Folder` + `.v7bak` → **Add to Variable** `Files`.
    3. **End If**
 4. **End Repeat**
 5. **Get Contents of URL**: `Reader` + `/download?path=/.crosspoint/global_stats.bin`
    → **Set Name** `global_stats.bin` → **Add to Variable** `Files`.
 6. **Get Contents of URL**: `Reader` + `/download?path=/.crosspoint/daily_minutes.bin`
    → **Set Name** `daily_minutes.bin` → **Add to Variable** `Files`.
+   Then the same for `/download?path=/.crosspoint/global_stats_<reader>.bin` → **Set Name** `global_v4.bin`,
+   and `/download?path=/.crosspoint/global_stats_<reader>.bin.bak` → **Set Name** `global_v4.bak`.
+
+   `<reader>` is `crossink-` plus your reader's ID, as in the file names in `.crosspoint`
+   (firmware 2.0.0-bookorbit.1 and later; older firmware only has `global_stats.bin` and `stats_v5.bin`).
 7. **Format Date**: *Current Date*, Date Format **Custom**: `yyyy-MM-dd'T'HH-mm` → **Set Variable** `Stamp`.
 8. **Make Archive**: ZIP from `Files`, name `Stamp`.
 9. **Base64 Encode** *Archive* (Line Breaks: **None**).

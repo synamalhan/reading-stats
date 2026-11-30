@@ -108,3 +108,41 @@ class MovedBooks(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def slot(payload, seq):
+    import zlib
+    body = payload + struct.pack("<I", seq)
+    return body + struct.pack("<I", zlib.crc32(body))
+
+
+class NewFirmware(unittest.TestCase):
+    """2.0.0-bookorbit.1: stats_v7 and global v4 in two save slots, the newest sequence wins."""
+
+    def test_newest_slot_and_v5_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            os.environ["STATS_DATA"] = os.path.join(tmp, "data")
+            os.environ["STATS_SITE"] = os.path.join(tmp, "site")
+            import importlib, stats.pipeline as p
+            importlib.reload(p)
+            v7 = lambda s: bytes([7]) + stats_bin(s)[1:] + bytes(18)
+            zp = os.path.join(tmp, "2026-11-30T21-00.zip")
+            with zipfile.ZipFile(zp, "w") as z:
+                z.writestr("global_v4.bin", slot(bytes([4]) + global_bin()[1:] + bytes(16), 5))
+                z.writestr("global_v4.bak.bin", b"Item not found")
+                z.writestr("daily_minutes.bin", daily_bin(day("2026-11-30"), {day("2026-11-30"): 600}))
+                z.writestr("epub_1.stats", stats_bin(1000))          # pre-update totals
+                z.writestr("epub_1.v7", slot(v7(1500), 3))
+                z.writestr("epub_1.v7bak", slot(v7(1800), 4))       # newer save went to the .bak slot
+                z.writestr("epub_1.book", book_bin("The Lamb", "Lucy Rose"))
+                bad = bytearray(slot(v7(9999), 9)); bad[5] ^= 1      # torn write: CRC fails
+                z.writestr("epub_2.v7", bytes(bad))
+                z.writestr("epub_2.stats", stats_bin(700))
+                z.writestr("epub_2.book", book_bin("Carmilla", "Le Fanu"))
+                z.writestr("epub_3.v7.txt", b"Item not found")
+                z.writestr("epub_3.stats.bin", stats_bin(300))
+                z.writestr("epub_3.book", book_bin("Circe", "Miller"))
+            g, daily, books = p.read_zip(zp)
+            self.assertEqual(g["seconds"], 3600)
+            self.assertEqual({b: s["seconds"] for b, (s, _) in books.items()},
+                             {"epub_1": 1800, "epub_2": 700, "epub_3": 300})
