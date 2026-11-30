@@ -50,7 +50,7 @@ def taken_at(zip_path):
 
 
 def read_zip(zip_path):
-    """-> (global dict, {day: seconds}, {book id: (stats bytes, book.bin bytes or None)})"""
+    """-> (global dict or None, {day: seconds}, {book id: (stats bytes, book.bin bytes or None)})"""
     g = daily = None
     stats, meta = {}, {}
     with zipfile.ZipFile(zip_path) as z:
@@ -73,8 +73,8 @@ def read_zip(zip_path):
                     meta[bid] = decode.book_meta(data)
             except ValueError:
                 pass  # a 404 page or an older cache format; the name list covers missing titles
-    if g is None or daily is None:
-        raise SystemExit(f"{zip_path}: missing global_stats.bin or daily_minutes.bin")
+    if daily is None:
+        raise SystemExit(f"{zip_path}: missing daily_minutes.bin")
     return g, daily, {bid: (s, meta.get(bid)) for bid, s in stats.items()}
 
 
@@ -85,6 +85,11 @@ def ingest(zip_paths):
     for zp in sorted(zip_paths, key=taken_at):
         when = taken_at(zp)
         g, daily, raw = read_zip(zp)
+        prev = load("latest.json", None)
+        if g is None:  # newer firmware can be missing global_stats.bin until it next saves; keep the last totals
+            if not prev:
+                raise SystemExit(f"{zp}: missing global_stats.bin")
+            g = prev["global_stats"]
         books = {}
         for bid, (s, meta) in raw.items():
             if not s["seconds"]:
@@ -101,7 +106,6 @@ def ingest(zip_paths):
                     continue
             books[k] = dict(s, title=title, author=author, id=bid)
 
-        prev = load("latest.json", None)
         prev_books = prev["books"] if prev else {}
         deltas = {}
         for k, b in books.items():

@@ -85,7 +85,8 @@ class MovedBooks(unittest.TestCase):
             def upload(name, books, daily):
                 zp = os.path.join(tmp, name)
                 with zipfile.ZipFile(zp, "w") as z:
-                    z.writestr("global_stats.bin", global_bin())
+                    if name != "2026-11-26T21-00.zip":  # newer firmware: no global_stats.bin
+                        z.writestr("global_stats.bin", global_bin())
                     z.writestr("daily_minutes.bin", daily_bin(max(daily), daily))
                     for bid, (title, seconds) in books.items():
                         z.writestr(f"{bid}.stats", stats_bin(seconds))
@@ -100,6 +101,10 @@ class MovedBooks(unittest.TestCase):
             self.assertEqual(books["circe"]["seconds"], 3300)
             self.assertEqual(books["delilah"]["seconds"], 600)
             self.assertEqual(json.load(open(os.path.join(tmp, "data", "history.json")))["circe"], {"2026-11-25": 300})
+            p.ingest([upload("2026-11-26T21-00.zip", {"epub_9": ("Circe", 900)}, {day("2026-11-26"): 600})])
+            snap = json.load(open(os.path.join(tmp, "data", "latest.json")))
+            self.assertEqual(snap["global_stats"]["seconds"], 3600)  # kept from the last upload that had it
+            self.assertEqual(snap["books"]["circe"]["seconds"], 3900)
 
 if __name__ == "__main__":
     unittest.main()
