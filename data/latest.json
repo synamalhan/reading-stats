@@ -117,7 +117,7 @@
    "author": "Alice Feeney",
    "finished": true,
    "finished_on": "2026-11-01",
-   "id": "epub_3605319634980639389",
+   "id": "epub_11215475538449991038",
    "pages": 470,
    "seconds": 18573,
    "seconds_left": 0,
@@ -172,21 +172,21 @@
    "finished": false,
    "finished_on": null,
    "id": "epub_13959051737573765560",
-   "pages": 269,
-   "seconds": 9726,
-   "seconds_left": 6836,
-   "sessions": 17,
+   "pages": 495,
+   "seconds": 12814,
+   "seconds_left": 4239,
+   "sessions": 26,
    "started": "2026-11-12",
    "time_of_day": {
-    "Afternoon": 1462,
-    "Evening": 1056,
+    "Afternoon": 3595,
+    "Evening": 2011,
     "Morning": 0,
     "Night": 2215
    },
    "title": "Imogen, Obviously",
    "weekday": {
     "Fri": 1477,
-    "Mon": 2362,
+    "Mon": 5450,
     "Sat": 1213,
     "Sun": 1462,
     "Thu": 2769,
@@ -360,7 +360,7 @@
    "author": "Neil Gaiman",
    "finished": true,
    "finished_on": "2026-10-24",
-   "id": "epub_4864108681903139729",
+   "id": "epub_8566123653656101490",
    "pages": 464,
    "seconds": 11465,
    "seconds_left": 0,
@@ -440,9 +440,9 @@
  },
  "global_stats": {
   "finished": 8,
-  "last_day": "2026-11-29",
+  "last_day": "2026-11-30",
   "longest_streak": 27,
-  "pages": 4024,
+  "pages": 4261,
   "read_days": [
    "2026-09-14",
    "2026-09-15",
@@ -493,19 +493,20 @@
    "2026-11-26",
    "2026-11-27",
    "2026-11-28",
-   "2026-11-29"
+   "2026-11-29",
+   "2026-11-30"
   ],
-  "seconds": 133528,
-  "sessions": 191,
+  "seconds": 136796,
+  "sessions": 201,
   "time_of_day": {
-   "Afternoon": 22567,
-   "Evening": 19727,
+   "Afternoon": 24700,
+   "Evening": 20862,
    "Morning": 8070,
    "Night": 41741
   },
   "weekday": {
    "Fri": 12170,
-   "Mon": 19400,
+   "Mon": 22668,
    "Sat": 15187,
    "Sun": 16149,
    "Thu": 17490,
@@ -513,5 +514,5 @@
    "Wed": 20887
   }
  },
- "taken_at": "2026-11-29T23:22:00-07:00"
+ "taken_at": "2026-11-30T20:05:00-07:00"
 }
