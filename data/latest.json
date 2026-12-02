@@ -167,6 +167,33 @@
     "Wed": 20
    }
   },
+  "fingersmith": {
+   "author": "Sarah Waters",
+   "finished": false,
+   "finished_on": null,
+   "id": "epub_12300706237462103282",
+   "pages": 24,
+   "seconds": 551,
+   "seconds_left": 44462,
+   "sessions": 3,
+   "started": "2026-12-01",
+   "time_of_day": {
+    "Afternoon": 0,
+    "Evening": 0,
+    "Morning": 0,
+    "Night": 551
+   },
+   "title": "Fingersmith",
+   "weekday": {
+    "Fri": 0,
+    "Mon": 0,
+    "Sat": 0,
+    "Sun": 0,
+    "Thu": 0,
+    "Tue": 551,
+    "Wed": 0
+   }
+  },
   "imogen obviously": {
    "author": "Becky Albertalli",
    "finished": true,
@@ -252,7 +279,7 @@
    "author": "Michael Thomas Ford",
    "finished": true,
    "finished_on": "2026-10-30",
-   "id": "epub_12378881656403577581",
+   "id": "epub_17616998387894534068",
    "pages": 516,
    "seconds": 12051,
    "seconds_left": 0,
@@ -307,14 +334,14 @@
    "finished": false,
    "finished_on": null,
    "id": "epub_1885050718609949113",
-   "pages": 187,
-   "seconds": 7129,
-   "seconds_left": 14715,
-   "sessions": 11,
+   "pages": 318,
+   "seconds": 11624,
+   "seconds_left": 11091,
+   "sessions": 15,
    "started": "2026-11-24",
    "time_of_day": {
-    "Afternoon": 696,
-    "Evening": 1394,
+    "Afternoon": 2497,
+    "Evening": 4088,
     "Morning": 820,
     "Night": 4219
    },
@@ -325,7 +352,7 @@
     "Sat": 0,
     "Sun": 0,
     "Thu": 1935,
-    "Tue": 2457,
+    "Tue": 6952,
     "Wed": 2737
    }
   },
@@ -360,7 +387,7 @@
    "author": "Neil Gaiman",
    "finished": true,
    "finished_on": "2026-10-24",
-   "id": "epub_4864108681903139729",
+   "id": "epub_8566123653656101490",
    "pages": 464,
    "seconds": 11465,
    "seconds_left": 0,
@@ -440,9 +467,9 @@
  },
  "global_stats": {
   "finished": 9,
-  "last_day": "2026-11-30",
+  "last_day": "2026-12-01",
   "longest_streak": 27,
-  "pages": 4494,
+  "pages": 4649,
   "read_days": [
    "2026-09-14",
    "2026-09-15",
@@ -494,15 +521,16 @@
    "2026-11-27",
    "2026-11-28",
    "2026-11-29",
-   "2026-11-30"
+   "2026-11-30",
+   "2026-12-01"
   ],
-  "seconds": 140095,
-  "sessions": 208,
+  "seconds": 145141,
+  "sessions": 215,
   "time_of_day": {
-   "Afternoon": 24700,
-   "Evening": 21197,
+   "Afternoon": 26501,
+   "Evening": 23891,
    "Morning": 8070,
-   "Night": 44705
+   "Night": 45256
   },
   "weekday": {
    "Fri": 12170,
@@ -510,9 +538,9 @@
    "Sat": 15187,
    "Sun": 16149,
    "Thu": 17490,
-   "Tue": 9756,
+   "Tue": 14802,
    "Wed": 20887
   }
  },
- "taken_at": "2026-11-30T22:52:00-07:00"
+ "taken_at": "2026-12-02T01:05:00-07:00"
 }
