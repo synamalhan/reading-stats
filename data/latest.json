@@ -172,21 +172,21 @@
    "finished": false,
    "finished_on": null,
    "id": "epub_12300706237462103282",
-   "pages": 188,
-   "seconds": 5987,
+   "pages": 204,
+   "seconds": 6573,
    "seconds_left": 51491,
-   "sessions": 9,
+   "sessions": 10,
    "started": "2026-12-01",
    "time_of_day": {
     "Afternoon": 0,
     "Evening": 1077,
     "Morning": 0,
-    "Night": 4910
+    "Night": 5496
    },
    "title": "Fingersmith",
    "weekday": {
     "Fri": 0,
-    "Mon": 0,
+    "Mon": 586,
     "Sat": 0,
     "Sun": 0,
     "Thu": 1077,
@@ -414,7 +414,7 @@
    "author": "Alex Michaelides",
    "finished": true,
    "finished_on": "2026-10-31",
-   "id": "epub_9226168441167828705",
+   "id": "epub_13285373287419837442",
    "pages": 0,
    "seconds": 14775,
    "seconds_left": 0,
@@ -494,9 +494,9 @@
  },
  "global_stats": {
   "finished": 10,
-  "last_day": "2026-12-06",
+  "last_day": "2026-12-07",
   "longest_streak": 27,
-  "pages": 5108,
+  "pages": 5124,
   "read_days": [
    "2026-09-14",
    "2026-09-15",
@@ -554,19 +554,20 @@
    "2026-12-03",
    "2026-12-04",
    "2026-12-05",
-   "2026-12-06"
+   "2026-12-06",
+   "2026-12-07"
   ],
-  "seconds": 160225,
-  "sessions": 232,
+  "seconds": 160841,
+  "sessions": 233,
   "time_of_day": {
    "Afternoon": 27423,
    "Evening": 25712,
    "Morning": 8958,
-   "Night": 56709
+   "Night": 57325
   },
   "weekday": {
    "Fri": 13462,
-   "Mon": 25967,
+   "Mon": 26583,
    "Sat": 17178,
    "Sun": 18168,
    "Thu": 18567,
@@ -574,5 +575,5 @@
    "Wed": 29592
   }
  },
- "taken_at": "2026-12-06T03:18:00-07:00"
+ "taken_at": "2026-12-07T20:59:00-07:00"
 }
