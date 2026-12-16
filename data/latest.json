@@ -60,12 +60,12 @@
    "finished_on": null,
    "id": "epub_6153159256493173887",
    "pages": 13,
-   "seconds": 223,
+   "seconds": 246,
    "seconds_left": 14004,
    "sessions": 2,
    "started": "2026-11-26",
    "time_of_day": {
-    "Afternoon": 0,
+    "Afternoon": 23,
     "Evening": 0,
     "Morning": 0,
     "Night": 223
@@ -77,7 +77,7 @@
     "Sat": 0,
     "Sun": 0,
     "Thu": 223,
-    "Tue": 0,
+    "Tue": 23,
     "Wed": 0
    }
   },
@@ -172,26 +172,53 @@
    "finished": false,
    "finished_on": null,
    "id": "epub_12300706237462103282",
-   "pages": 204,
-   "seconds": 6573,
-   "seconds_left": 51491,
-   "sessions": 10,
+   "pages": 328,
+   "seconds": 11069,
+   "seconds_left": 39948,
+   "sessions": 17,
    "started": "2026-12-01",
    "time_of_day": {
-    "Afternoon": 0,
-    "Evening": 1077,
+    "Afternoon": 1434,
+    "Evening": 2241,
     "Morning": 0,
-    "Night": 5496
+    "Night": 7394
    },
    "title": "Fingersmith",
    "weekday": {
     "Fri": 0,
-    "Mon": 586,
-    "Sat": 0,
+    "Mon": 616,
+    "Sat": 1061,
     "Sun": 0,
     "Thu": 1077,
-    "Tue": 551,
-    "Wed": 4359
+    "Tue": 3545,
+    "Wed": 4770
+   }
+  },
+  "i who have never known men": {
+   "author": "Jacqueline Harpman",
+   "finished": false,
+   "finished_on": null,
+   "id": "epub_1923200621066404895",
+   "pages": 179,
+   "seconds": 6805,
+   "seconds_left": 8673,
+   "sessions": 11,
+   "started": "2026-12-09",
+   "time_of_day": {
+    "Afternoon": 3923,
+    "Evening": 1506,
+    "Morning": 0,
+    "Night": 1376
+   },
+   "title": "I Who Have Never Known Men",
+   "weekday": {
+    "Fri": 239,
+    "Mon": 758,
+    "Sat": 2174,
+    "Sun": 1322,
+    "Thu": 0,
+    "Tue": 1836,
+    "Wed": 476
    }
   },
   "imogen obviously": {
@@ -441,7 +468,7 @@
    "author": "Colleen Hoover",
    "finished": true,
    "finished_on": "2026-10-24",
-   "id": "epub_6502461387768303147",
+   "id": "epub_1492343458378823268",
    "pages": 696,
    "seconds": 14236,
    "seconds_left": 0,
@@ -494,9 +521,9 @@
  },
  "global_stats": {
   "finished": 10,
-  "last_day": "2026-12-07",
+  "last_day": "2026-12-15",
   "longest_streak": 27,
-  "pages": 5124,
+  "pages": 5431,
   "read_days": [
    "2026-09-14",
    "2026-09-15",
@@ -555,25 +582,33 @@
    "2026-12-04",
    "2026-12-05",
    "2026-12-06",
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-08",
+   "2026-12-09",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-14",
+   "2026-12-15"
   ],
-  "seconds": 160841,
-  "sessions": 233,
+  "seconds": 172426,
+  "sessions": 253,
   "time_of_day": {
-   "Afternoon": 27423,
-   "Evening": 25712,
+   "Afternoon": 32968,
+   "Evening": 28382,
    "Morning": 8958,
-   "Night": 57325
+   "Night": 60695
   },
   "weekday": {
-   "Fri": 13462,
-   "Mon": 26583,
-   "Sat": 17178,
-   "Sun": 18168,
-   "Thu": 18567,
-   "Tue": 14802,
-   "Wed": 29592
+   "Fri": 13701,
+   "Mon": 27341,
+   "Sat": 20413,
+   "Sun": 19490,
+   "Thu": 18693,
+   "Tue": 19820,
+   "Wed": 30479
   }
  },
- "taken_at": "2026-12-07T20:59:00-07:00"
+ "taken_at": "2026-12-15T17:55:00-07:00"
 }
