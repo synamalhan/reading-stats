@@ -27,6 +27,33 @@
     "Wed": 0
    }
   },
+  "a short stay in hell": {
+   "author": "Steven L. Peck",
+   "finished": false,
+   "finished_on": null,
+   "id": "epub_15160302279549274778",
+   "pages": 22,
+   "seconds": 833,
+   "seconds_left": 5899,
+   "sessions": 4,
+   "started": "2026-12-20",
+   "time_of_day": {
+    "Afternoon": 95,
+    "Evening": 556,
+    "Morning": 0,
+    "Night": 182
+   },
+   "title": "A Short Stay in Hell",
+   "weekday": {
+    "Fri": 0,
+    "Mon": 95,
+    "Sat": 0,
+    "Sun": 182,
+    "Thu": 0,
+    "Tue": 556,
+    "Wed": 0
+   }
+  },
   "carmilla": {
    "author": "J Sheridan le Fanu",
    "finished": true,
@@ -117,7 +144,7 @@
    "author": "Alice Feeney",
    "finished": true,
    "finished_on": "2026-11-01",
-   "id": "epub_11215475538449991038",
+   "id": "epub_3605319634980639389",
    "pages": 470,
    "seconds": 18573,
    "seconds_left": 0,
@@ -172,14 +199,14 @@
    "finished": false,
    "finished_on": null,
    "id": "epub_12300706237462103282",
-   "pages": 328,
-   "seconds": 11069,
-   "seconds_left": 39948,
-   "sessions": 17,
+   "pages": 396,
+   "seconds": 13200,
+   "seconds_left": 35941,
+   "sessions": 19,
    "started": "2026-12-01",
    "time_of_day": {
     "Afternoon": 1434,
-    "Evening": 2241,
+    "Evening": 4372,
     "Morning": 0,
     "Night": 7394
    },
@@ -190,35 +217,35 @@
     "Sat": 1061,
     "Sun": 0,
     "Thu": 1077,
-    "Tue": 3545,
+    "Tue": 5676,
     "Wed": 4770
    }
   },
   "i who have never known men": {
    "author": "Jacqueline Harpman",
-   "finished": false,
-   "finished_on": null,
-   "id": "epub_1923200621066404895",
-   "pages": 179,
-   "seconds": 6805,
-   "seconds_left": 8673,
-   "sessions": 11,
+   "finished": true,
+   "finished_on": "2026-12-23",
+   "id": "epub_3366457217397101263",
+   "pages": 378,
+   "seconds": 15611,
+   "seconds_left": 0,
+   "sessions": 22,
    "started": "2026-12-09",
    "time_of_day": {
-    "Afternoon": 3923,
-    "Evening": 1506,
+    "Afternoon": 4195,
+    "Evening": 8330,
     "Morning": 0,
-    "Night": 1376
+    "Night": 3086
    },
    "title": "I Who Have Never Known Men",
    "weekday": {
-    "Fri": 239,
+    "Fri": 4145,
     "Mon": 758,
-    "Sat": 2174,
+    "Sat": 3851,
     "Sun": 1322,
-    "Thu": 0,
+    "Thu": 272,
     "Tue": 1836,
-    "Wed": 476
+    "Wed": 3427
    }
   },
   "imogen obviously": {
@@ -279,7 +306,7 @@
    "author": "Rachael Lippincott",
    "finished": true,
    "finished_on": "2026-10-24",
-   "id": "epub_7014437225515843245",
+   "id": "epub_1816736449597356808",
    "pages": 688,
    "seconds": 16330,
    "seconds_left": 0,
@@ -306,7 +333,7 @@
    "author": "Michael Thomas Ford",
    "finished": true,
    "finished_on": "2026-10-30",
-   "id": "epub_17616998387894534068",
+   "id": "epub_12378881656403577581",
    "pages": 516,
    "seconds": 12051,
    "seconds_left": 0,
@@ -359,7 +386,7 @@
   "the hunger games": {
    "author": "Suzanne Collins",
    "finished": true,
-   "finished_on": "2026-12-06",
+   "finished_on": "2026-12-22",
    "id": "epub_3709638160441203508",
    "pages": 612,
    "seconds": 21181,
@@ -441,7 +468,7 @@
    "author": "Alex Michaelides",
    "finished": true,
    "finished_on": "2026-10-31",
-   "id": "epub_13285373287419837442",
+   "id": "epub_9226168441167828705",
    "pages": 0,
    "seconds": 14775,
    "seconds_left": 0,
@@ -468,7 +495,7 @@
    "author": "Colleen Hoover",
    "finished": true,
    "finished_on": "2026-10-24",
-   "id": "epub_1492343458378823268",
+   "id": "epub_6502461387768303147",
    "pages": 696,
    "seconds": 14236,
    "seconds_left": 0,
@@ -520,10 +547,10 @@
   }
  },
  "global_stats": {
-  "finished": 10,
-  "last_day": "2026-12-15",
-  "longest_streak": 27,
-  "pages": 5431,
+  "finished": 11,
+  "last_day": "2026-12-22",
+  "longest_streak": 30,
+  "pages": 5720,
   "read_days": [
    "2026-09-14",
    "2026-09-15",
@@ -590,25 +617,32 @@
    "2026-12-12",
    "2026-12-13",
    "2026-12-14",
-   "2026-12-15"
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20",
+   "2026-12-21",
+   "2026-12-22"
   ],
-  "seconds": 172426,
-  "sessions": 253,
+  "seconds": 184196,
+  "sessions": 270,
   "time_of_day": {
-   "Afternoon": 32968,
-   "Evening": 28382,
+   "Afternoon": 33335,
+   "Evening": 37893,
    "Morning": 8958,
-   "Night": 60695
+   "Night": 62587
   },
   "weekday": {
-   "Fri": 13701,
-   "Mon": 27341,
-   "Sat": 20413,
-   "Sun": 19490,
-   "Thu": 18693,
-   "Tue": 19820,
-   "Wed": 30479
+   "Fri": 17607,
+   "Mon": 27436,
+   "Sat": 22090,
+   "Sun": 19672,
+   "Thu": 18965,
+   "Tue": 22507,
+   "Wed": 33430
   }
  },
- "taken_at": "2026-12-15T17:55:00-07:00"
+ "taken_at": "2026-12-23T10:05:00-07:00"
 }
