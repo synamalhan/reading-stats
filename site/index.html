@@ -156,6 +156,10 @@
   .tip { position: fixed; pointer-events: none; background: #fff8fc; color: var(--ink); font: 400 18px/1.1 var(--term); padding: 3px 8px;
          border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--lilac); opacity: 0; white-space: nowrap; z-index: 2; }
   footer { text-align: center; font: 400 14px var(--pix); color: var(--ink); margin-top: 18px; }
+  .clip { margin: 0 0 14px; }
+  .clip:last-child { margin-bottom: 0; }
+  .clip blockquote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--hot); background: var(--win); line-height: 1.45; }
+  .clip figcaption { margin-top: 4px; font-size: 13px; opacity: .75; }
 </style>
 </head>
 <body>
@@ -414,6 +418,10 @@ function bookPage(data, b) {
       ${b.dnf ? `<p class="hint" style="margin-top:14px">Marked as did not finish.</p>` : ""}${pct !== null && !b.finished && !b.dnf ? `<div class="prog" style="margin-top:14px"><p class="hint" style="margin:0 0 4px">Reading… ${pct}%${b.seconds_left ? `, about ${hm(b.seconds_left)} left` : ""}</p>
         <div class="meter"><i style="width:${pct}%;--hc:var(--hot)"></i></div></div>` : ""}`,
       { label: "Book details" })}
+    ${b.clippings && b.clippings.length ? win(`highlights (${b.clippings.length})`, b.clippings.map((x) => `
+      <figure class="clip"><blockquote>${esc(x.text).replace(/\n/g, "<br>")}</blockquote>
+        <figcaption>${[x.page && `page ${x.page}`, x.chapter && esc(x.chapter), x.added && esc(x.added.replace(/^\w+, /, ""))].filter(Boolean).join(", ")}</figcaption></figure>`).join(""),
+      { label: "Highlights" }) : ""}
     ${win("reading by day", `
       ${tracked && tracked < b.seconds * 0.95 ? `<p class="hint">Shows ${hm(tracked)} of ${hm(b.seconds)}. Earlier reading on this book has no dates.</p>` : ""}
       <div class="inset chart">${chart(b.history, c)}</div>`, { label: "Reading day by day" })}

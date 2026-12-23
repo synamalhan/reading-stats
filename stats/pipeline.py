@@ -42,6 +42,10 @@ def key(title):
     return re.sub(r"[^a-z0-9]+", " ", title.lower()).strip()
 
 
+def clean_title(title):
+    return re.sub(r"\s*(\([^)]*\)|:\s.*)$", "", title)  # drop subtitles: "The Hunger Games: The First Book…"
+
+
 def taken_at(zip_path):
     m = re.search(r"(\d{4}-\d{2}-\d{2})[T _](\d{2})[-:.](\d{2})", os.path.basename(zip_path))
     if m:
@@ -50,8 +54,9 @@ def taken_at(zip_path):
 
 
 def read_zip(zip_path):
-    """-> (global dict or None, {day: seconds}, {book id: (stats dict, book.bin bytes or None)})"""
+    """-> (global dict or None, {day: seconds}, {book id: (stats dict, book meta)}, clippings list)"""
     g3 = daily = None
+    clips = []
     g4, v5, v7, meta = [], {}, {}, {}
     with zipfile.ZipFile(zip_path) as z:
         for name in z.namelist():
@@ -68,7 +73,9 @@ def read_zip(zip_path):
                 bid = folder
                 kind = ("stats" if base == "stats_v5.bin" else "book" if base == "book.bin"
                         else "v7" if re.fullmatch(r"stats_v7(_[\w-]+)?\.bin(\.bak)?", base) else None)
-            if re.fullmatch(r"global_stats(\.bin)+", base):
+            if re.fullmatch(r"(My Clippings|clippings)\.txt(\.txt)?", base):
+                clips = decode.clippings(data)
+            elif re.fullmatch(r"global_stats(\.bin)+", base):
                 g3 = data
             elif re.fullmatch(r"global_v4\.(bin|bak)(\.bin)?|global_stats_[\w-]+\.bin(\.bak)?", base):
                 g4.append(data)
@@ -96,7 +103,7 @@ def read_zip(zip_path):
         s = parse(decode.book_stats, decode.newest_slot(v7.get(bid, []), 91)) or parse(decode.book_stats, v5.get(bid))
         if s:
             books[bid] = (s, parse(decode.book_meta, meta.get(bid)))
-    return g, daily, books
+    return g, daily, books, clips
 
 
 def ingest(zip_paths):
@@ -105,7 +112,9 @@ def ingest(zip_paths):
     days = load("days.json", {})  # day -> seconds, kept beyond the reader's 371-day window
     for zp in sorted(zip_paths, key=taken_at):
         when = taken_at(zp)
-        g, daily, raw = read_zip(zp)
+        g, daily, raw, clips = read_zip(zp)
+        if clips:  # the file holds every highlight so far; an empty or missing one keeps the last copy
+            save("clippings.json", clips)
         prev = load("latest.json", None)
         if g is None:  # newer firmware can be missing global_stats.bin until it next saves; keep the last totals
             if not prev:
@@ -119,7 +128,7 @@ def ingest(zip_paths):
             if not known and s["seconds"] < 600:
                 continue  # opened for a moment: the reader saved no title, and it isn't worth a row
             title, author = known or (f"Unknown book ({bid})", "")
-            title = re.sub(r"\s*(\([^)]*\)|:\s.*)$", "", title)  # drop subtitles: "The Hunger Games: The First Book…"
+            title = clean_title(title)
             names.setdefault(bid, [title, author])
             k = key(title)
             if k in books:  # same book under two cache folders (it was moved): keep the bigger record
@@ -207,8 +216,11 @@ def build():
                 print(f"cover lookup failed for {b['title']}: {e}")
     save("covers.json", covers)
     dnf = {key(t) for t in load("dnf.json", [])}  # titles you gave up on, edited by hand
+    clips = {}
+    for c in load("clippings.json", []):
+        clips.setdefault(key(clean_title(c["title"])), []).append({f: c[f] for f in ("page", "chapter", "added", "text")})
     out = dict(taken_at=snap["taken_at"], global_stats=snap["global_stats"], days=load("days.json", {}),
-               books=sorted(({**b, "key": k, "history": history.get(k, {}), "cover": covers.get(k), "dnf": k in dnf}
+               books=sorted(({**b, "key": k, "history": history.get(k, {}), "cover": covers.get(k), "dnf": k in dnf, "clippings": clips.get(k, [])}
                              for k, b in snap["books"].items()), key=lambda b: -b["seconds"]))
     os.makedirs(SITE, exist_ok=True)
     with open(os.path.join(SITE, "data.json"), "w") as f:

@@ -8,7 +8,7 @@ stats_v7_<reader>.bin + .bak      v7: v5's first 73 bytes plus pace fields, in t
 A save slot is the payload, u32 sequence, u32 CRC-32 of payload+sequence; the higher valid sequence is newest.
 book.bin          'CXB' v10       one book's metadata; only title and author are read here
 """
-import struct, zlib
+import re, struct, zlib
 from datetime import date, timedelta
 
 EPOCH = date(2000, 1, 1)  # Bookorbit counts days from here
@@ -95,3 +95,25 @@ def book_meta(b):
         out.append(b[off + 4:off + 4 + n].decode("utf-8", "replace").strip())
         off += 4 + n
     return tuple(out)
+
+
+def clippings(b):
+    """My Clippings.txt (Kindle format) -> [{title, author, page, chapter, added, text}], highlights only."""
+    out = []
+    for entry in b.decode("utf-8", "replace").lstrip("\ufeff").split("=========="):
+        lines = entry.strip("\r\n").splitlines()
+        if len(lines) < 3 or not lines[1].startswith("- Your Highlight"):
+            continue  # a bookmark, a note, or a "file not found" reply
+        head = lines[0].strip()
+        title, author = head, ""
+        if head.endswith(")") and " (" in head:
+            title, author = head[:-1].rsplit(" (", 1)
+        parts = [x.strip() for x in lines[1].split("|")]
+        page = re.search(r"Page (\d+)", parts[0])
+        added = next((x[len("Added on "):] for x in parts if x.startswith("Added on ")), "")
+        chapter = next((x for x in parts[1:] if not x.startswith("Added on ")), "")
+        text = "\n".join(lines[2:]).strip()
+        if text:
+            out.append(dict(title=title, author=author, page=int(page[1]) if page else None,
+                            chapter=chapter, added=added, text=text))
+    return out

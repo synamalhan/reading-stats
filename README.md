@@ -64,6 +64,8 @@ Shortcuts app → **+** → name it **Sync Reader**. Add these actions in order
    Then the same for `/download?path=/.crosspoint/global_stats_<reader>.bin` → **Set Name** `global_v4.bin`,
    and `/download?path=/.crosspoint/global_stats_<reader>.bin.bak` → **Set Name** `global_v4.bak`.
 
+   For highlights: `/download?path=/My%20Clippings.txt` → **Set Name** `clippings.txt` → **Add to Variable** `Files`.
+
    `<reader>` is `crossink-` plus your reader's ID, as in the file names in `.crosspoint`
    (firmware 2.0.0-bookorbit.1 and later; older firmware only has `global_stats.bin` and `stats_v5.bin`).
 7. **Format Date**: *Current Date*, Date Format **Custom**: `yyyy-MM-dd'T'HH-mm` → **Set Variable** `Stamp`.

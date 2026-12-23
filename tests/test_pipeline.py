@@ -52,9 +52,11 @@ class TwoUploads(unittest.TestCase):
                                                            day("2026-11-26"): 1800})
             p.ingest([second, first])  # order on disk must not matter
             p.save("dnf.json", ["Circe"])
+            p.save("clippings.json", [dict(title="Circe: A Novel", author="", page=5, chapter="", added="", text="x")])
             p.build()
             site = json.load(open(os.path.join(tmp, "site", "data.json")))
             self.assertTrue(site["books"][0]["dnf"])
+            self.assertEqual([c["text"] for c in site["books"][0]["clippings"]], ["x"])
             h = json.load(open(os.path.join(tmp, "data", "history.json")))["circe"]
             self.assertEqual(h, {"2026-11-25": 600, "2026-11-26": 1800})
             self.assertTrue(os.path.exists(os.path.join(tmp, "site", "data.json")))
@@ -142,7 +144,22 @@ class NewFirmware(unittest.TestCase):
                 z.writestr("epub_3.v7.txt", b"Item not found")
                 z.writestr("epub_3.stats.bin", stats_bin(300))
                 z.writestr("epub_3.book", book_bin("Circe", "Miller"))
-            g, daily, books = p.read_zip(zp)
+            g, daily, books, clips = p.read_zip(zp)
             self.assertEqual(g["seconds"], 3600)
             self.assertEqual({b: s["seconds"] for b, (s, _) in books.items()},
                              {"epub_1": 1800, "epub_2": 700, "epub_3": 300})
+
+
+class Clippings(unittest.TestCase):
+    def test_parse(self):
+        from stats import decode
+        txt = ("\ufeffThe Lamb: A Novel (Lucy Rose)\n- Your Highlight on Page 12 | Chapter 3 | Added on Monday, December 21, 2026, 09:14 PM\n\n"
+               "Mama says the eyes are the best part.\n==========\n"
+               "Circe (Madeline Miller)\n- Your Bookmark on Page 40\n\n\n==========\n"
+               "Carmilla (J. Sheridan Le Fanu)\n- Your Highlight on Page 3\n\nline one\nline two\n==========\n")
+        c = decode.clippings(txt.encode())
+        self.assertEqual([(x["title"], x["page"], x["chapter"]) for x in c],
+                         [("The Lamb: A Novel", 12, "Chapter 3"), ("Carmilla", 3, "")])
+        self.assertEqual(c[0]["added"], "Monday, December 21, 2026, 09:14 PM")
+        self.assertEqual(c[1]["text"], "line one\nline two")
+        self.assertEqual(decode.clippings(b"Item not found"), [])
