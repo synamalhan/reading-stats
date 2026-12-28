@@ -32,26 +32,26 @@
    "finished": false,
    "finished_on": null,
    "id": "epub_15160302279549274778",
-   "pages": 22,
-   "seconds": 833,
-   "seconds_left": 5899,
-   "sessions": 4,
+   "pages": 61,
+   "seconds": 2138,
+   "seconds_left": 5316,
+   "sessions": 11,
    "started": "2026-12-20",
    "time_of_day": {
-    "Afternoon": 95,
-    "Evening": 556,
+    "Afternoon": 668,
+    "Evening": 1228,
     "Morning": 0,
-    "Night": 182
+    "Night": 242
    },
    "title": "A Short Stay in Hell",
    "weekday": {
-    "Fri": 0,
+    "Fri": 60,
     "Mon": 95,
-    "Sat": 0,
-    "Sun": 182,
-    "Thu": 0,
+    "Sat": 164,
+    "Sun": 690,
+    "Thu": 63,
     "Tue": 556,
-    "Wed": 0
+    "Wed": 510
    }
   },
   "carmilla": {
@@ -199,22 +199,22 @@
    "finished": false,
    "finished_on": null,
    "id": "epub_12300706237462103282",
-   "pages": 396,
-   "seconds": 13200,
-   "seconds_left": 35941,
-   "sessions": 19,
+   "pages": 419,
+   "seconds": 14271,
+   "seconds_left": 51705,
+   "sessions": 20,
    "started": "2026-12-01",
    "time_of_day": {
     "Afternoon": 1434,
-    "Evening": 4372,
+    "Evening": 4392,
     "Morning": 0,
-    "Night": 7394
+    "Night": 8445
    },
    "title": "Fingersmith",
    "weekday": {
     "Fri": 0,
     "Mon": 616,
-    "Sat": 1061,
+    "Sat": 2132,
     "Sun": 0,
     "Thu": 1077,
     "Tue": 5676,
@@ -306,7 +306,7 @@
    "author": "Rachael Lippincott",
    "finished": true,
    "finished_on": "2026-10-24",
-   "id": "epub_1816736449597356808",
+   "id": "epub_7014437225515843245",
    "pages": 688,
    "seconds": 16330,
    "seconds_left": 0,
@@ -468,7 +468,7 @@
    "author": "Alex Michaelides",
    "finished": true,
    "finished_on": "2026-10-31",
-   "id": "epub_9226168441167828705",
+   "id": "epub_13285373287419837442",
    "pages": 0,
    "seconds": 14775,
    "seconds_left": 0,
@@ -548,9 +548,9 @@
  },
  "global_stats": {
   "finished": 11,
-  "last_day": "2026-12-22",
-  "longest_streak": 30,
-  "pages": 5720,
+  "last_day": "2026-12-27",
+  "longest_streak": 35,
+  "pages": 5784,
   "read_days": [
    "2026-09-14",
    "2026-09-15",
@@ -624,25 +624,30 @@
    "2026-12-19",
    "2026-12-20",
    "2026-12-21",
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-26",
+   "2026-12-27"
   ],
-  "seconds": 184196,
-  "sessions": 270,
+  "seconds": 186615,
+  "sessions": 278,
   "time_of_day": {
-   "Afternoon": 33335,
-   "Evening": 37893,
+   "Afternoon": 33908,
+   "Evening": 38628,
    "Morning": 8958,
-   "Night": 62587
+   "Night": 63698
   },
   "weekday": {
-   "Fri": 17607,
+   "Fri": 17667,
    "Mon": 27436,
-   "Sat": 22090,
-   "Sun": 19672,
-   "Thu": 18965,
+   "Sat": 23325,
+   "Sun": 20223,
+   "Thu": 19028,
    "Tue": 22507,
-   "Wed": 33430
+   "Wed": 33940
   }
  },
- "taken_at": "2026-12-23T10:05:00-07:00"
+ "taken_at": "2026-12-27T19:13:00-07:00"
 }
