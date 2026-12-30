@@ -29,28 +29,28 @@
   },
   "a short stay in hell": {
    "author": "Steven L. Peck",
-   "finished": false,
-   "finished_on": null,
-   "id": "epub_15160302279549274778",
-   "pages": 61,
-   "seconds": 2138,
-   "seconds_left": 5316,
-   "sessions": 11,
+   "finished": true,
+   "finished_on": "2026-12-29",
+   "id": "epub_3838726508410200613",
+   "pages": 195,
+   "seconds": 6092,
+   "seconds_left": 0,
+   "sessions": 17,
    "started": "2026-12-20",
    "time_of_day": {
-    "Afternoon": 668,
-    "Evening": 1228,
+    "Afternoon": 1137,
+    "Evening": 4466,
     "Morning": 0,
-    "Night": 242
+    "Night": 489
    },
    "title": "A Short Stay in Hell",
    "weekday": {
     "Fri": 60,
-    "Mon": 95,
+    "Mon": 811,
     "Sat": 164,
-    "Sun": 690,
+    "Sun": 1593,
     "Thu": 63,
-    "Tue": 556,
+    "Tue": 2891,
     "Wed": 510
    }
   },
@@ -199,14 +199,14 @@
    "finished": false,
    "finished_on": null,
    "id": "epub_12300706237462103282",
-   "pages": 419,
-   "seconds": 14271,
+   "pages": 432,
+   "seconds": 14705,
    "seconds_left": 51705,
-   "sessions": 20,
+   "sessions": 21,
    "started": "2026-12-01",
    "time_of_day": {
     "Afternoon": 1434,
-    "Evening": 4392,
+    "Evening": 4826,
     "Morning": 0,
     "Night": 8445
    },
@@ -217,7 +217,7 @@
     "Sat": 2132,
     "Sun": 0,
     "Thu": 1077,
-    "Tue": 5676,
+    "Tue": 6110,
     "Wed": 4770
    }
   },
@@ -306,7 +306,7 @@
    "author": "Rachael Lippincott",
    "finished": true,
    "finished_on": "2026-10-24",
-   "id": "epub_7014437225515843245",
+   "id": "epub_1816736449597356808",
    "pages": 688,
    "seconds": 16330,
    "seconds_left": 0,
@@ -333,7 +333,7 @@
    "author": "Michael Thomas Ford",
    "finished": true,
    "finished_on": "2026-10-30",
-   "id": "epub_12378881656403577581",
+   "id": "epub_17616998387894534068",
    "pages": 516,
    "seconds": 12051,
    "seconds_left": 0,
@@ -547,10 +547,10 @@
   }
  },
  "global_stats": {
-  "finished": 11,
-  "last_day": "2026-12-27",
-  "longest_streak": 35,
-  "pages": 5784,
+  "finished": 12,
+  "last_day": "2026-12-29",
+  "longest_streak": 37,
+  "pages": 5929,
   "read_days": [
    "2026-09-14",
    "2026-09-15",
@@ -629,25 +629,27 @@
    "2026-12-24",
    "2026-12-25",
    "2026-12-26",
-   "2026-12-27"
+   "2026-12-27",
+   "2026-12-28",
+   "2026-12-29"
   ],
-  "seconds": 186615,
-  "sessions": 278,
+  "seconds": 191636,
+  "sessions": 286,
   "time_of_day": {
-   "Afternoon": 33908,
-   "Evening": 38628,
+   "Afternoon": 34377,
+   "Evening": 42933,
    "Morning": 8958,
-   "Night": 63698
+   "Night": 63945
   },
   "weekday": {
    "Fri": 17667,
-   "Mon": 27436,
+   "Mon": 28152,
    "Sat": 23325,
-   "Sun": 20223,
+   "Sun": 21083,
    "Thu": 19028,
-   "Tue": 22507,
+   "Tue": 25952,
    "Wed": 33940
   }
  },
- "taken_at": "2026-12-27T19:13:00-07:00"
+ "taken_at": "2026-12-29T19:14:00-07:00"
 }
